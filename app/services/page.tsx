@@ -11,6 +11,8 @@ import {
   Bot,
   Cloud,
   TrendingUp,
+  Megaphone,
+  Cpu,
   CheckCircle2,
   ArrowRight,
 } from "lucide-react";
@@ -18,16 +20,16 @@ import {
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Software Development Services | Web, Mobile, SaaS & AI",
+  title: "Technology Solutions | Software, AI, Digital Marketing, IoT & Cloud",
   description:
-    "Explore 5Zen Technologies software services including web development, mobile app development, custom software engineering, SaaS platforms, AI automation, and cloud solutions.",
+    "Explore 5ZEN Technologies' five Technology Solutions divisions: Software Development, AI & Machine Learning, Digital Marketing & Branding, Embedded Systems & IoT, and Cloud & IT Infrastructure.",
   alternates: {
     canonical: "https://5zentech.com/services",
   },
   openGraph: {
-    title: "Software Development Services | 5Zen Technologies",
+    title: "Technology Solutions | 5ZEN Technologies",
     description:
-      "Modern technology solutions for your business: Web Development, Mobile Apps, Custom Software, SaaS Platforms, AI & Automation, Cloud Solutions.",
+      "Software Development, AI & Machine Learning, Digital Marketing & Branding, Embedded Systems & IoT Solutions, and Cloud Computing & IT Infrastructure.",
     url: "https://5zentech.com/services",
     type: "website",
   },
@@ -41,6 +43,8 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   Bot,
   Cloud,
   TrendingUp,
+  Megaphone,
+  Cpu,
 };
 
 export default function ServicesPage() {
@@ -183,6 +187,50 @@ export default function ServicesPage() {
             Contact Us
             <ArrowRight className="ml-2 w-5 h-5" />
           </Link>
+        </div>
+      </section>
+
+      {/* Technology Solutions FAQs (AEO) */}
+      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="space-y-6">
+          <div>
+            <span className="text-xs font-bold uppercase tracking-wider text-[#1677FF]">
+              FREQUENTLY ASKED QUESTIONS
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-black text-[#071A3A] mt-2">
+              Questions About Our Technology Solutions
+            </h2>
+          </div>
+          <div className="space-y-4">
+            {[
+              {
+                q: "What technology services does 5ZEN Technologies provide?",
+                a: "5ZEN Technologies delivers five core Technology Solutions divisions: Software Development, Artificial Intelligence & Machine Learning, Digital Marketing & Branding, Embedded Systems & IoT Solutions, and Cloud Computing & IT Infrastructure.",
+              },
+              {
+                q: "Does 5ZEN develop custom software and SaaS platforms?",
+                a: "Yes. We build custom business software, websites, web applications, cross-platform mobile apps, and multi-tenant SaaS platforms tailored to operational workflows.",
+              },
+              {
+                q: "Does 5ZEN provide AI, machine learning, and workflow automation?",
+                a: "Yes. We develop AI-powered business applications, machine learning solutions, computer vision pipelines, and intelligent workflow automation integrated with your existing systems.",
+              },
+              {
+                q: "Does 5ZEN provide embedded systems, IoT, and cloud infrastructure services?",
+                a: "Yes. Our Embedded Systems & IoT division builds firmware, sensor integrations, and connected monitoring systems, while our Cloud & IT Infrastructure division handles cloud architecture, deployment, and DevOps/CI/CD.",
+              },
+            ].map((item) => (
+              <div
+                key={item.q}
+                className="p-6 rounded-2xl bg-[#F7FAFF] border border-[#DCE7F5]"
+              >
+                <h3 className="text-base sm:text-lg font-bold text-[#071A3A] mb-2">
+                  {item.q}
+                </h3>
+                <p className="text-sm text-[#52627A] leading-relaxed">{item.a}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 

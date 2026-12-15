@@ -124,6 +124,38 @@ export default function ResearchDevelopmentCenterPage() {
           </div>
         </div>
       </section>
+      {/* R&D FAQs (AEO) */}
+      <section className="py-14 bg-white border-t border-[#DCE7F5]">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-2xl font-bold text-[#071A3A] mb-6">
+            Frequently Asked Questions
+          </h2>
+          <div className="space-y-4">
+            {[
+              {
+                q: "What services are included in the Research & Development Center?",
+                a: "We support research and development, product development, hardware and embedded systems development, IoT systems, AI/ML integration, electronics prototyping, proof-of-concept (PoC) builds, testing, and technical documentation.",
+              },
+              {
+                q: "How is the R&D Center different from Engineering College Project Support?",
+                a: "Engineering College Project Support serves academic student requirements (Final Year and Mini Projects), whereas the Research & Development Center serves deeper technical development, PoC builds, and product R&D for researchers, startups, and businesses.",
+              },
+              {
+                q: "Can businesses approach 5ZEN for technical feasibility evaluation?",
+                a: "Yes. Our R&D workflow begins with requirement discovery and technical feasibility evaluation to assess architecture options, component availability, and integration risks before prototype development.",
+              },
+            ].map((faq) => (
+              <div
+                key={faq.q}
+                className="p-6 rounded-2xl bg-[#F7FAFF] border border-[#DCE7F5]"
+              >
+                <h3 className="font-bold text-[#071A3A] mb-2">{faq.q}</h3>
+                <p className="text-sm text-[#52627A] leading-relaxed">{faq.a}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
