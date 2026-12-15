@@ -1,13 +1,17 @@
 import Link from "next/link";
 import Image from "next/image";
+import dynamic from "next/dynamic";
 import { companyInfo } from "@/data/company";
 import { projectsData } from "@/data/projects";
 import SectionHeading from "@/components/SectionHeading";
-import ServicesStackSection from "@/components/ServicesStackSection";
 import ProjectCard from "@/components/ProjectCard";
 import ProcessTimeline from "@/components/ProcessTimeline";
 import CTASection from "@/components/CTASection";
 import { ArrowRight } from "lucide-react";
+
+const ServicesStackSection = dynamic(
+  () => import("@/components/ServicesStackSection")
+);
 
 export default function Home() {
   const featuredProjects = projectsData.filter((p) => p.featured);
@@ -88,7 +92,7 @@ export default function Home() {
                     src="/hero-mbl.webp"
                     alt="5Zen Mobile App Showcase"
                     fill
-                    sizes="(max-width: 1024px) 45vw, 25vw"
+                    sizes="(max-width: 640px) 160px, (max-width: 1024px) 42vw, 25vw"
                     priority
                     className="object-contain object-center scale-105 sm:scale-110"
                   />
