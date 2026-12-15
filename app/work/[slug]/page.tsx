@@ -32,7 +32,7 @@ export async function generateMetadata({
   const canonicalUrl = `https://5zentech.com/work/${project.slug}`;
 
   return {
-    title: `${project.name} | Portfolio Case Study | 5Zen Technologies`,
+    title: `${project.name} | Portfolio Case Study`,
     description: project.shortDescription,
     alternates: {
       canonical: canonicalUrl,

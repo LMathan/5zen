@@ -5,14 +5,14 @@ import CTASection from "@/components/CTASection";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Tech Insights & Web Development Articles | 5Zen Technologies",
+  title: "Tech Insights & Web Development Articles",
   description:
     "Read technical articles, web development best practices, AI automation guides, and software engineering insights from 5Zen Technologies.",
   alternates: {
     canonical: "https://5zentech.com/insights",
   },
   openGraph: {
-    title: "Tech Insights & Web Development Articles | 5Zen Technologies",
+    title: "Tech Insights & Web Development Articles",
     description:
       "Our thoughts on software architecture, web development, mobile technologies, and AI automation.",
     url: "https://5zentech.com/insights",

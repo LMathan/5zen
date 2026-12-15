@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | 5Zen Technologies",
+  title: "Privacy Policy",
   description: "Privacy policy and data protection guidelines for 5Zen Technologies.",
   alternates: {
     canonical: "https://5zentech.com/privacy",

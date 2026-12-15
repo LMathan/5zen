@@ -23,7 +23,7 @@ export async function generateMetadata({
   const canonicalUrl = `https://5zentech.com/insights/${article.slug}`;
 
   return {
-    title: `${article.title} | 5Zen Technologies`,
+    title: article.title,
     description: article.excerpt,
     alternates: {
       canonical: canonicalUrl,

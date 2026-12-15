@@ -6,7 +6,7 @@ import { MessageSquare, Cpu, ShieldCheck, HeartHandshake } from "lucide-react";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Software Development Process & Methodology | 5Zen Technologies",
+  title: "Software Development Process & Methodology",
   description:
     "Learn about 5Zen Technologies transparent 5-step software development process from requirement discovery to architecture, agile engineering, QA, and launch.",
   alternates: {

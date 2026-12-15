@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Terms & Conditions | 5Zen Technologies",
+  title: "Terms & Conditions",
   description: "Terms and conditions for using 5Zen Technologies website and services.",
   alternates: {
     canonical: "https://5zentech.com/terms",

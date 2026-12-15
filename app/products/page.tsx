@@ -5,14 +5,14 @@ import CTASection from "@/components/CTASection";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Digital Products & SaaS Platforms | 5Zen Technologies",
+  title: "Digital Products & SaaS Platforms",
   description:
     "Explore 5Zen Technologies software products and SaaS platforms built for expense management, automation, and transport logistics.",
   alternates: {
     canonical: "https://5zentech.com/products",
   },
   openGraph: {
-    title: "Digital Products & SaaS Platforms | 5Zen Technologies",
+    title: "Digital Products & SaaS Platforms",
     description:
       "Innovative digital products and software platforms developed by 5Zen Technologies.",
     url: "https://5zentech.com/products",

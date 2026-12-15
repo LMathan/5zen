@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Home, Layers, Briefcase, Mail } from "lucide-react";
 
 export const metadata = {
-  title: "Page Not Found | 5Zen Technologies",
+  title: "Page Not Found",
   description: "The page you are looking for could not be found. Explore 5Zen Technologies software services, case studies, or contact us.",
 };
 
