@@ -38,7 +38,7 @@ export default function VideoPreloader() {
   useEffect(() => {
     // 1. Only run preloader on the root home page "/"
     if (pathname !== "/") {
-      setShouldRender(false);
+      queueMicrotask(() => setShouldRender(false));
       return;
     }
 
@@ -46,7 +46,7 @@ export default function VideoPreloader() {
     try {
       const hasSeen = sessionStorage.getItem("hasSeenPreloader");
       if (hasSeen === "true") {
-        setShouldRender(false);
+        queueMicrotask(() => setShouldRender(false));
         return;
       }
     } catch {
@@ -54,7 +54,7 @@ export default function VideoPreloader() {
     }
 
     // Render preloader for fresh home page visit
-    setShouldRender(true);
+    queueMicrotask(() => setShouldRender(true));
 
     // Preload critical assets into browser cache
     CRITICAL_ASSETS.forEach((src) => {
@@ -62,6 +62,23 @@ export default function VideoPreloader() {
       img.src = src;
     });
   }, [pathname]);
+
+  const handleComplete = () => {
+    if (isFadingOut) return;
+
+    // Record session flag when preloader finishes so refreshes/subpages skip it
+    try {
+      sessionStorage.setItem("hasSeenPreloader", "true");
+    } catch {
+      // Ignore storage errors
+    }
+
+    setIsFadingOut(true);
+    setTimeout(() => {
+      setShouldRender(false);
+      document.body.style.overflow = "unset";
+    }, 800); // 800ms smooth fade transition
+  };
 
   // Handle video playback & body scroll lock once component renders in DOM
   useEffect(() => {
@@ -82,6 +99,7 @@ export default function VideoPreloader() {
       clearTimeout(fallbackTimer);
       document.body.style.overflow = "unset";
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [shouldRender]);
 
   // Dynamically sample the video's corner pixel to match background 100% seamlessly
@@ -109,23 +127,6 @@ export default function VideoPreloader() {
     } catch {
       // Ignore cross-origin canvas security if any
     }
-  };
-
-  const handleComplete = () => {
-    if (isFadingOut) return;
-
-    // Record session flag when preloader finishes so refreshes/subpages skip it
-    try {
-      sessionStorage.setItem("hasSeenPreloader", "true");
-    } catch {
-      // Ignore storage errors
-    }
-
-    setIsFadingOut(true);
-    setTimeout(() => {
-      setShouldRender(false);
-      document.body.style.overflow = "unset";
-    }, 800); // 800ms smooth fade transition
   };
 
   if (!shouldRender) return null;

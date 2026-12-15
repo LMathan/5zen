@@ -1,5 +1,6 @@
 export interface Service {
   id: string;
+  number: string;
   title: string;
   slug: string;
   iconName: string;
@@ -13,163 +14,138 @@ export interface Service {
 
 export const servicesData: Service[] = [
   {
-    id: "web-development",
-    title: "Web Development",
-    slug: "web-development",
-    iconName: "Globe",
-    shortDescription: "Modern, responsive websites and web applications designed around your business goals and user needs.",
-    fullDescription: "We build modern, high-performance websites and web applications using cutting-edge technologies like Next.js, React, and TypeScript. Our focus is delivering fast loading speeds, exceptional mobile responsiveness, clean accessibility, and intuitive user experiences.",
+    id: "software-development",
+    number: "01",
+    title: "Software Development",
+    slug: "software-development",
+    iconName: "Code2",
+    shortDescription:
+      "Custom software, web applications, mobile apps, and scalable SaaS platforms engineered for real-world business operations.",
+    fullDescription:
+      "We design and build custom software systems, modern websites, responsive web applications, mobile applications, and cloud-based SaaS platforms. Every solution is architected for reliability, maintainability, and measurable business efficiency.",
     image: "/service/Web Development Glassmorphism Hero Card.webp",
     capabilities: [
-      "Custom Business Websites",
-      "Progressive Web Applications (PWA)",
-      "E-commerce & Portal Solutions",
-      "CMS & Content Platforms",
-      "Performance & SEO Optimization"
+      "Custom Software Development",
+      "Web Application Development",
+      "Website Development",
+      "Mobile Application Development",
+      "SaaS Product Development",
+      "Business Software and Digital Platforms",
     ],
     useCases: [
-      "Corporate brand websites",
-      "Customer portals and dashboards",
-      "High-conversion landing pages",
-      "E-commerce storefronts"
+      "Enterprise and operational web portals",
+      "Cross-platform iOS and Android business apps",
+      "Multi-tenant SaaS products with subscription billing",
+      "Internal workflow, CRM, and inventory platforms",
     ],
-    visualTag: "Web Development"
+    visualTag: "Software Development",
   },
   {
-    id: "mobile-app-development",
-    title: "Mobile App Development",
-    slug: "mobile-app-development",
-    iconName: "Smartphone",
-    shortDescription: "Android and iOS applications designed for practical, intuitive user experiences and daily business operations.",
-    fullDescription: "We design and develop cross-platform and native mobile applications tailored for real-world business requirements. Our mobile solutions combine fluid navigation, offline sync capability, secure authentication, and sleek interface design.",
-    image: "/service/Mobile App Development Showcase.webp",
-    capabilities: [
-      "Cross-Platform iOS & Android Apps",
-      "Native App Development",
-      "UI/UX Mobile Design Systems",
-      "App Store & Play Store Deployment",
-      "Push Notifications & API Integration"
-    ],
-    useCases: [
-      "Service booking apps",
-      "Customer loyalty & account apps",
-      "Field employee management tools",
-      "Real-time tracking platforms"
-    ],
-    visualTag: "Mobile Apps"
-  },
-  {
-    id: "custom-software",
-    title: "Custom Software",
-    slug: "custom-software",
-    iconName: "Code2",
-    shortDescription: "Business-specific software designed around workflows, requirements and operational efficiency.",
-    fullDescription: "Every business has unique operational needs. We engineer bespoke software systems that automate manual tasks, centralize data management, and streamline team workflows without unnecessary complexity.",
-    image: "/service/Custom Software Tech Showcase.webp",
-    capabilities: [
-      "Custom Business Dashboards",
-      "Workflow & ERP Systems",
-      "Database & Inventory Tools",
-      "API Integrations & Backend Systems",
-      "Legacy Code Modernization"
-    ],
-    useCases: [
-      "Internal team management portals",
-      "Inventory & order tracking systems",
-      "Automated reporting tools",
-      "Client management CRMs"
-    ],
-    visualTag: "Custom Software"
-  },
-  {
-    id: "saas-development",
-    title: "SaaS Development",
-    slug: "saas-development",
-    iconName: "Layers",
-    shortDescription: "Scalable platforms for growing businesses and cloud-based software applications.",
-    fullDescription: "From multi-tenant architecture to subscription billing and administrative control panels, we design and launch cloud-based Software as a Service platforms built to scale reliably as user adoption expands.",
-    image: "/service/SaaS Development Dashboard Showcase.webp",
-    capabilities: [
-      "Multi-tenant SaaS Architecture",
-      "Subscription & Billing Gateway Integration",
-      "Role-Based Access Control (RBAC)",
-      "User Onboarding & Dashboard UI",
-      "API & Webhook Infrastructure"
-    ],
-    useCases: [
-      "B2B productivity tools",
-      "Industry-specific management platforms",
-      "Analytics & metrics dashboards",
-      "Subscription membership web apps"
-    ],
-    visualTag: "SaaS Solutions"
-  },
-  {
-    id: "ai-automation",
-    title: "AI & Automation",
-    slug: "ai-automation",
+    id: "ai-machine-learning",
+    number: "02",
+    title: "Artificial Intelligence & Machine Learning",
+    slug: "ai-machine-learning",
     iconName: "Bot",
-    shortDescription: "AI-powered tools and workflow automation designed to reduce repetitive work and improve experiences.",
-    fullDescription: "We integrate practical AI capabilities and automated workflow pipelines into business applications—helping teams save hours of manual data entry, enhance customer support, and extract meaningful insights.",
+    shortDescription:
+      "Practical AI applications, machine learning solutions, computer vision, and intelligent workflow automation.",
+    fullDescription:
+      "We integrate practical AI and machine learning capabilities into business applications—automating repetitive document and data workflows, deploying computer vision systems, and building custom AI integrations that improve operational speed and accuracy.",
     image: "/service/AI & Automation Workflow Hero.webp",
     capabilities: [
-      "AI Assistant & Chatbot Integration",
-      "Workflow & Document Automation",
-      "Custom Data Processing Pipelines",
-      "Intelligent Search & Categorization",
-      "API Integration with LLMs & ML Models"
+      "AI Application Development",
+      "Machine Learning Solutions",
+      "AI-powered Business Applications",
+      "Intelligent Workflow Automation",
+      "Computer Vision Solutions",
+      "AI Integration and Custom AI Systems",
     ],
     useCases: [
-      "Automated customer inquiry routing",
-      "Document data extraction",
-      "Smart email notifications",
-      "AI-assisted content generation tools"
+      "Automated document parsing and classification",
+      "AI-assisted customer support and knowledge search",
+      "Visual inspection and computer vision pipelines",
+      "Custom LLM and ML model API integrations",
     ],
-    visualTag: "AI & Automation"
+    visualTag: "AI & Machine Learning",
   },
   {
-    id: "cloud-solutions",
-    title: "Cloud Solutions",
-    slug: "cloud-solutions",
+    id: "digital-marketing-branding",
+    number: "03",
+    title: "Digital Marketing & Branding",
+    slug: "digital-marketing-branding",
+    iconName: "Megaphone",
+    shortDescription:
+      "Search engine optimization, social media marketing, digital brand strategy, and measurable online growth.",
+    fullDescription:
+      "We help businesses strengthen their digital presence through technical and on-page SEO, structured content strategy, social media marketing, and cohesive brand positioning designed to attract qualified organic and campaign traffic.",
+    image: "/service/SaaS Development Dashboard Showcase.webp",
+    capabilities: [
+      "Search Engine Optimization (SEO)",
+      "Social Media Marketing",
+      "Digital Brand Strategy",
+      "Online Marketing Campaigns",
+      "Website Visibility and Growth",
+      "Content and Digital Presence Strategy",
+    ],
+    useCases: [
+      "Technical SEO audits and search visibility growth",
+      "B2B and B2C social media brand campaigns",
+      "Product launch and lead-generation funnels",
+      "Consistent digital brand identity and messaging",
+    ],
+    visualTag: "Digital Marketing & Branding",
+  },
+  {
+    id: "embedded-iot-solutions",
+    number: "04",
+    title: "Embedded Systems & IoT Solutions",
+    slug: "embedded-iot-solutions",
+    iconName: "Cpu",
+    shortDescription:
+      "Embedded firmware, connected IoT product development, sensor integration, and industrial smart monitoring.",
+    fullDescription:
+      "We engineer end-to-end embedded systems and IoT solutions—bridging microcontrollers, sensors, and custom firmware with cloud dashboards and mobile interfaces for connected products and industrial monitoring.",
+    image: "/service/Custom Software Tech Showcase.webp",
+    capabilities: [
+      "Embedded Firmware Development",
+      "IoT Product Development",
+      "Hardware-Software Integration",
+      "Sensor and Controller Integration",
+      "Connected Device Development",
+      "Industrial and Smart Monitoring Solutions",
+    ],
+    useCases: [
+      "Real-time environmental and equipment telemetry",
+      "ESP32, STM32, and ARM-based connected devices",
+      "Hardware-to-cloud MQTT/HTTP data pipelines",
+      "Smart automation and monitoring dashboards",
+    ],
+    visualTag: "Embedded & IoT",
+  },
+  {
+    id: "cloud-it-infrastructure",
+    number: "05",
+    title: "Cloud Computing & IT Infrastructure",
+    slug: "cloud-it-infrastructure",
     iconName: "Cloud",
-    shortDescription: "Deployment, infrastructure setup and cloud-based applications tailored for performance.",
-    fullDescription: "We help companies deploy, host, and manage digital products in secure cloud environments with high availability, automated backups, and scalable infrastructure setup.",
-    image: "/service/Futuristic Cloud Solutions Dashboard.webp",
+    shortDescription:
+      "Cloud architecture, application deployment, DevOps, CI/CD pipelines, and infrastructure optimization.",
+    fullDescription:
+      "We design, deploy, and manage resilient cloud infrastructure for modern applications—implementing automated CI/CD pipelines, secure hosting environments, and performance-tuned cloud architectures that scale reliably.",
+    image: "/service/Mobile App Development Showcase.webp",
     capabilities: [
-      "Cloud Infrastructure Setup (AWS / Vercel / GCP)",
-      "Database Management & Backup Systems",
-      "CI/CD Pipeline Configuration",
-      "Server Monitoring & Performance Tuning",
-      "SSL, Security & Domain Management"
+      "Cloud Application Deployment",
+      "Cloud Architecture",
+      "Cloud Infrastructure Management",
+      "Application Hosting and Deployment",
+      "DevOps and CI/CD",
+      "Infrastructure Optimization",
     ],
     useCases: [
-      "Application hosting & migration",
-      "Database scaling & optimization",
-      "Continuous deployment pipelines",
-      "High-availability web systems"
+      "Zero-downtime application deployment pipelines",
+      "Scalable cloud hosting for web and SaaS apps",
+      "Database backup, security, and cost optimization",
+      "Containerized microservices and API infrastructure",
     ],
-    visualTag: "Cloud Solutions"
+    visualTag: "Cloud & Infrastructure",
   },
-  {
-    id: "digital-marketing",
-    title: "Digital Marketing",
-    slug: "digital-marketing",
-    iconName: "TrendingUp",
-    shortDescription: "Digital presence and growth solutions aligned with business goals.",
-    fullDescription: "We provide technical SEO, digital strategy, brand identity implementation, and web analytics setups that help your business establish a strong online presence and reach your target audience effectively.",
-    image: "/service/Digital Marketing Dashboard Growth.webp",
-    capabilities: [
-      "Technical SEO & On-Page Optimization",
-      "Google Analytics & Event Tracking",
-      "Conversion Rate Optimization (CRO)",
-      "Digital Brand Consistency",
-      "Content Strategy & Landing Page Design"
-    ],
-    useCases: [
-      "Organic search visibility improvement",
-      "Product launch campaigns",
-      "User behavior analysis & funnel optimization"
-    ],
-    visualTag: "Digital Growth"
-  }
 ];

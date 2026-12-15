@@ -24,13 +24,23 @@ export default function Footer() {
             </p>
             <div className="pt-2 flex flex-col space-y-2 text-xs text-gray-300">
               <div className="flex items-center space-x-2">
-                <Mail className="w-4 h-4 text-[#2F8CFF]" />
-                <span>{companyInfo.contact.email}</span>
+                <Phone className="w-4 h-4 text-[#2F8CFF]" />
+                <a href={`tel:${companyInfo.contact.phone.replace(/\s+/g, "")}`} className="hover:text-white transition-colors">
+                  {companyInfo.contact.phone}
+                </a>
               </div>
               <div className="flex items-center space-x-2">
-                <MapPin className="w-4 h-4 text-[#2F8CFF]" />
-                <span>{companyInfo.contact.location}</span>
+                <Mail className="w-4 h-4 text-[#2F8CFF]" />
+                <a href={`mailto:${companyInfo.contact.email}`} className="hover:text-white transition-colors">
+                  {companyInfo.contact.email}
+                </a>
               </div>
+              {companyInfo.branches.map((branch) => (
+                <div key={branch.id} className="flex items-center space-x-2">
+                  <MapPin className="w-4 h-4 text-[#2F8CFF]" />
+                  <span>{branch.displayLocation}</span>
+                </div>
+              ))}
             </div>
           </div>
 
@@ -81,37 +91,62 @@ export default function Footer() {
           {/* Services Column */}
           <div>
             <h3 className="text-sm font-semibold uppercase tracking-wider text-[#2F8CFF] mb-4">
-              Services
+              Technology Solutions
             </h3>
             <ul className="space-y-2.5 text-sm text-gray-300">
               <li>
-                <Link href="/services#web-development" className="hover:text-white transition-colors">
-                  Web Development
+                <Link href="/services#software-development" className="hover:text-white transition-colors">
+                  Software Development
                 </Link>
               </li>
               <li>
-                <Link href="/services#mobile-app-development" className="hover:text-white transition-colors">
-                  Mobile App Development
+                <Link href="/services#ai-machine-learning" className="hover:text-white transition-colors">
+                  AI &amp; Machine Learning
                 </Link>
               </li>
               <li>
-                <Link href="/services#custom-software" className="hover:text-white transition-colors">
-                  Custom Software
+                <Link href="/services#digital-marketing-branding" className="hover:text-white transition-colors">
+                  Digital Marketing &amp; Branding
                 </Link>
               </li>
               <li>
-                <Link href="/services#saas-development" className="hover:text-white transition-colors">
-                  SaaS Development
+                <Link href="/services#embedded-iot-solutions" className="hover:text-white transition-colors">
+                  Embedded Systems &amp; IoT
                 </Link>
               </li>
               <li>
-                <Link href="/services#ai-automation" className="hover:text-white transition-colors">
-                  AI & Automation
+                <Link href="/services#cloud-it-infrastructure" className="hover:text-white transition-colors">
+                  Cloud &amp; IT Infrastructure
+                </Link>
+              </li>
+            </ul>
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-[#2F8CFF] mt-6 mb-3">
+              Engineering &amp; Innovation
+            </h3>
+            <ul className="space-y-2 text-sm text-gray-300">
+              <li>
+                <Link href="/engineering-innovation" className="hover:text-white transition-colors">
+                  Overview
                 </Link>
               </li>
               <li>
-                <Link href="/services#cloud-solutions" className="hover:text-white transition-colors">
-                  Cloud Solutions
+                <Link href="/engineering-project-center" className="hover:text-white transition-colors">
+                  College Project Support
+                </Link>
+              </li>
+              <li>
+                <Link href="/workshops-training" className="hover:text-white transition-colors">
+                  Workshops &amp; Training
+                </Link>
+              </li>
+              <li>
+                <Link href="/internships" className="hover:text-white transition-colors">
+                  Internship Programs
+                </Link>
+              </li>
+              <li>
+                <Link href="/research-development-center" className="hover:text-white transition-colors">
+                  R&amp;D Center
                 </Link>
               </li>
             </ul>

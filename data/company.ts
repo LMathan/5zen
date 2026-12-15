@@ -13,10 +13,33 @@ export const companyInfo = {
 
   contact: {
     email: "info@5zentech.com",
-    phone: "+91 98765 43210",
-    location: "TamilNadu, India / Remote Worldwide",
+    phone: "+91 93455 18760",
+    location: "Erode & Coimbatore, Tamil Nadu, India",
     hours: "Monday - Friday: 9:00 AM - 6:00 PM IST"
   },
+
+  branches: [
+    {
+      id: "erode",
+      name: "5ZEN Technologies — Erode Branch",
+      city: "Erode",
+      region: "Tamil Nadu",
+      country: "India",
+      displayLocation: "Erode, Tamil Nadu",
+      phone: "+91 93455 18760",
+      email: "info@5zentech.com",
+    },
+    {
+      id: "coimbatore",
+      name: "5ZEN Technologies — Coimbatore Branch",
+      city: "Coimbatore",
+      region: "Tamil Nadu",
+      country: "India",
+      displayLocation: "Coimbatore, Tamil Nadu",
+      phone: "+91 93455 18760",
+      email: "info@5zentech.com",
+    },
+  ],
 
   socials: {
     linkedin: "https://linkedin.com/company/5zen-technologies",

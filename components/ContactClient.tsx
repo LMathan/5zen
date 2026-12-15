@@ -2,7 +2,28 @@
 
 import { useState, useEffect } from "react";
 import { companyInfo } from "@/data/company";
-import { Mail, MapPin, Clock, Send, CheckCircle2, Globe, Loader2, AlertCircle } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
+import { Mail, MapPin, Clock, Send, CheckCircle2, Globe, Loader2, AlertCircle, Phone } from "lucide-react";
+
+const enquiryTypes = [
+  "IT Service Enquiry",
+  "Student Project Enquiry",
+  "Workshop Enquiry",
+  "Internship Application",
+  "College / Institutional Collaboration",
+  "Research & Development Consultation",
+] as const;
+
+type EnquiryType = (typeof enquiryTypes)[number];
+
+const ENQUIRY_TYPE_MAP: Record<string, EnquiryType> = {
+  it: "IT Service Enquiry",
+  "student-project": "Student Project Enquiry",
+  workshop: "Workshop Enquiry",
+  internship: "Internship Application",
+  college: "College / Institutional Collaboration",
+  rd: "Research & Development Consultation",
+};
 
 const projectTypes = [
   "Website",
@@ -106,10 +127,39 @@ export default function ContactClient() {
     name: "",
     email: "",
     company: "",
+    enquiryType: "IT Service Enquiry" as EnquiryType,
     projectType: "Website",
     budgetRange: "$2,500 - $5,000",
     message: ""
   });
+
+  // Pre-select enquiry type from URL query parameters (?type=...)
+  useEffect(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const rawType = params.get("type");
+      const rawProject = params.get("project");
+      if (rawType) {
+        const mapped =
+          ENQUIRY_TYPE_MAP[rawType.toLowerCase()] ||
+          enquiryTypes.find((t) => t.toLowerCase() === rawType.toLowerCase());
+        if (mapped) {
+          queueMicrotask(() => {
+            setFormData((prev) => ({
+              ...prev,
+              enquiryType: mapped,
+              message:
+                rawProject && !prev.message
+                  ? `Enquiry regarding project: ${rawProject}`
+                  : prev.message,
+            }));
+          });
+        }
+      }
+    } catch {
+      // Ignore URL parsing errors
+    }
+  }, []);
 
   // Auto-detect visitor's region and currency
   useEffect(() => {
@@ -207,6 +257,20 @@ export default function ContactClient() {
       }
 
       setSubmitted(true);
+      trackEvent("contact_form_submit", { enquiry_type: formData.enquiryType });
+      if (formData.enquiryType === "IT Service Enquiry") {
+        trackEvent("it_enquiry_submit", { project_type: formData.projectType });
+      } else if (formData.enquiryType === "Student Project Enquiry") {
+        trackEvent("project_enquiry_submit");
+      } else if (formData.enquiryType === "Workshop Enquiry") {
+        trackEvent("workshop_enquiry");
+      } else if (formData.enquiryType === "Internship Application") {
+        trackEvent("internship_application");
+      } else if (formData.enquiryType === "College / Institutional Collaboration") {
+        trackEvent("college_partnership_enquiry");
+      } else if (formData.enquiryType === "Research & Development Consultation") {
+        trackEvent("rd_enquiry");
+      }
     } catch (err: unknown) {
       if (err instanceof Error) {
         setErrorMessage(err.message);
@@ -316,6 +380,29 @@ export default function ContactClient() {
                   />
                 </div>
 
+                {/* Enquiry Type */}
+                <div className="space-y-2">
+                  <label className="text-xs font-bold text-[#071A3A] uppercase tracking-wider">
+                    Enquiry Type *
+                  </label>
+                  <select
+                    value={formData.enquiryType}
+                    onChange={(e) =>
+                      setFormData({
+                        ...formData,
+                        enquiryType: e.target.value as EnquiryType,
+                      })
+                    }
+                    className="w-full px-4 py-3 rounded-xl border border-[#DCE7F5] focus:outline-none focus:border-[#1677FF] focus:ring-2 focus:ring-[#EEF6FF] text-sm text-[#071A3A] bg-white"
+                  >
+                    {enquiryTypes.map((et) => (
+                      <option key={et} value={et}>
+                        {et}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
                 {/* Project Type */}
                 <div className="space-y-2">
                   <label className="text-xs font-bold text-[#071A3A] uppercase tracking-wider">
@@ -416,21 +503,31 @@ export default function ContactClient() {
               <div className="space-y-5 pt-4 text-sm border-t border-[#0D2854]">
                 <div className="flex items-start space-x-4">
                   <div className="w-10 h-10 rounded-lg bg-[#0D2854] text-[#2F8CFF] flex items-center justify-center shrink-0">
-                    <Mail className="w-5 h-5" />
+                    <Phone className="w-5 h-5" />
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold uppercase text-[#2F8CFF]">Email Us</h4>
-                    <p className="text-sm text-white font-medium mt-0.5">{companyInfo.contact.email}</p>
+                    <h4 className="text-xs font-bold uppercase text-[#2F8CFF]">Phone</h4>
+                    <a
+                      href={`tel:${companyInfo.contact.phone.replace(/\s+/g, "")}`}
+                      className="text-sm text-white font-medium mt-0.5 hover:text-[#2F8CFF] transition-colors block"
+                    >
+                      {companyInfo.contact.phone}
+                    </a>
                   </div>
                 </div>
 
                 <div className="flex items-start space-x-4">
                   <div className="w-10 h-10 rounded-lg bg-[#0D2854] text-[#2F8CFF] flex items-center justify-center shrink-0">
-                    <MapPin className="w-5 h-5" />
+                    <Mail className="w-5 h-5" />
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold uppercase text-[#2F8CFF]">Location</h4>
-                    <p className="text-sm text-white font-medium mt-0.5">{companyInfo.contact.location}</p>
+                    <h4 className="text-xs font-bold uppercase text-[#2F8CFF]">Email Us</h4>
+                    <a
+                      href={`mailto:${companyInfo.contact.email}`}
+                      className="text-sm text-white font-medium mt-0.5 hover:text-[#2F8CFF] transition-colors block"
+                    >
+                      {companyInfo.contact.email}
+                    </a>
                   </div>
                 </div>
 
@@ -444,6 +541,38 @@ export default function ContactClient() {
                   </div>
                 </div>
               </div>
+            </div>
+
+            {/* Official Branches */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+              {companyInfo.branches.map((branch) => (
+                <div
+                  key={branch.id}
+                  className="bg-white rounded-2xl border border-[#DCE7F5] p-6 shadow-soft space-y-2"
+                >
+                  <div className="flex items-center space-x-2 text-[#1677FF]">
+                    <MapPin className="w-4 h-4 shrink-0" />
+                    <h4 className="text-sm font-bold text-[#071A3A]">{branch.name}</h4>
+                  </div>
+                  <p className="text-xs text-[#52627A]">
+                    {branch.city}, {branch.region}, {branch.country}
+                  </p>
+                  <div className="pt-2 flex flex-wrap gap-3 text-xs font-semibold">
+                    <a
+                      href={`tel:${branch.phone.replace(/\s+/g, "")}`}
+                      className="text-[#1677FF] hover:text-[#0D2854]"
+                    >
+                      {branch.phone}
+                    </a>
+                    <a
+                      href={`mailto:${branch.email}`}
+                      className="text-[#52627A] hover:text-[#1677FF]"
+                    >
+                      {branch.email}
+                    </a>
+                  </div>
+                </div>
+              ))}
             </div>
 
             <div className="bg-white rounded-2xl border border-[#DCE7F5] p-6 shadow-soft space-y-3">

@@ -222,7 +222,7 @@ export default function ServiceVisualPreview({ slug }: VisualPreviewProps) {
                 <span className="text-[10px] text-emerald-400">Instant Reply</span>
               </div>
               <p className="text-[10px] text-gray-300">
-                "Extracted customer data and auto-generated response in 0.4s."
+                &ldquo;Extracted customer data and auto-generated response in 0.4s.&rdquo;
               </p>
             </div>
 

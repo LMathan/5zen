@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useScroll, useTransform, useSpring } from "framer-motion";
+import { motion, useScroll, useTransform, useSpring, type MotionValue } from "framer-motion";
 import Link from "next/link";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { servicesData, Service } from "@/data/services";
@@ -20,7 +20,7 @@ function DesktopStackedCardItem({
   service: Service;
   index: number;
   total: number;
-  progress: any;
+  progress: MotionValue<number>;
 }) {
   const step = 1 / total;
   // Give each card a longer resting plateau so it stays steady in view while scrolling
@@ -58,7 +58,7 @@ function DesktopStackedCardItem({
       style={{
         y: translateY,
         opacity: index === 0 ? 1 : opacity,
-        pointerEvents: pointerEvents as any,
+        pointerEvents,
         scale: index === total - 1 ? 1 : scale,
         zIndex: index + 1,
       }}

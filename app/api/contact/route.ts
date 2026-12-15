@@ -1,13 +1,82 @@
 import { NextResponse } from "next/server";
 
+const ALLOWED_ENQUIRY_TYPES = [
+  "IT Service Enquiry",
+  "Student Project Enquiry",
+  "Workshop Enquiry",
+  "Internship Application",
+  "College / Institutional Collaboration",
+  "Research & Development Consultation",
+] as const;
+
+const MAX_NAME_LENGTH = 120;
+const MAX_EMAIL_LENGTH = 200;
+const MAX_MESSAGE_LENGTH = 5000;
+
 export async function POST(request: Request) {
   try {
-    const body = await request.json();
-    const { name, email, company, projectType, budgetRange, currency, message } = body;
+    let body: unknown;
+    try {
+      body = await request.json();
+    } catch {
+      return NextResponse.json(
+        { error: "Invalid JSON request body." },
+        { status: 400 }
+      );
+    }
+
+    if (!body || typeof body !== "object") {
+      return NextResponse.json(
+        { error: "Invalid request payload." },
+        { status: 400 }
+      );
+    }
+
+    const payload = body as Record<string, unknown>;
+    const name = typeof payload.name === "string" ? payload.name.trim() : "";
+    const email = typeof payload.email === "string" ? payload.email.trim() : "";
+    const company = typeof payload.company === "string" ? payload.company.trim() : "";
+    const enquiryType =
+      typeof payload.enquiryType === "string"
+        ? payload.enquiryType.trim()
+        : "IT Service Enquiry";
+    const projectType =
+      typeof payload.projectType === "string" ? payload.projectType.trim() : "";
+    const budgetRange =
+      typeof payload.budgetRange === "string" ? payload.budgetRange.trim() : "";
+    const currency =
+      typeof payload.currency === "string" ? payload.currency.trim() : "";
+    const message = typeof payload.message === "string" ? payload.message.trim() : "";
 
     if (!name || !email || !message) {
       return NextResponse.json(
         { error: "Name, email, and message are required fields." },
+        { status: 400 }
+      );
+    }
+
+    if (
+      name.length > MAX_NAME_LENGTH ||
+      email.length > MAX_EMAIL_LENGTH ||
+      message.length > MAX_MESSAGE_LENGTH
+    ) {
+      return NextResponse.json(
+        { error: "One or more fields exceed the maximum allowed length." },
+        { status: 400 }
+      );
+    }
+
+    if (!ALLOWED_ENQUIRY_TYPES.includes(enquiryType as (typeof ALLOWED_ENQUIRY_TYPES)[number])) {
+      return NextResponse.json(
+        { error: "Invalid enquiry type selected." },
+        { status: 400 }
+      );
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(String(email))) {
+      return NextResponse.json(
+        { error: "Please provide a valid email address." },
         { status: 400 }
       );
     }
@@ -63,8 +132,12 @@ export async function POST(request: Request) {
                 <div class="value">${escapeHtml(company || "N/A")}</div>
               </div>
               <div class="field-group">
+                <div class="label">Enquiry Category</div>
+                <div class="value">${escapeHtml(enquiryType)}</div>
+              </div>
+              <div class="field-group">
                 <div class="label">Project Type</div>
-                <div class="value">${escapeHtml(projectType || "Website")}</div>
+                <div class="value">${escapeHtml(projectType || "General")}</div>
               </div>
               <div class="field-group">
                 <div class="label">Estimated Budget</div>

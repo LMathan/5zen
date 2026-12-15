@@ -1,6 +1,7 @@
 import { MetadataRoute } from "next";
 import { projectsData } from "@/data/projects";
 import { articlesData } from "@/data/insights";
+import { engineeringProjects } from "@/data/engineering";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://5zentech.com";
@@ -83,5 +84,63 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  return [...staticPages, ...projectUrls, ...articleUrls];
+  const engineeringProjectUrls = engineeringProjects.map((project) => ({
+    url: `${baseUrl}/engineering-project-center/projects/${project.slug}`,
+    lastModified: currentDate,
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+  }));
+
+  const engineeringStaticPages = [
+    {
+      url: `${baseUrl}/engineering-innovation`,
+      lastModified: currentDate,
+      changeFrequency: "weekly" as const,
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/engineering-project-center`,
+      lastModified: currentDate,
+      changeFrequency: "weekly" as const,
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/engineering-project-center/final-year-projects`,
+      lastModified: currentDate,
+      changeFrequency: "weekly" as const,
+      priority: 0.85,
+    },
+    {
+      url: `${baseUrl}/engineering-project-center/mini-projects`,
+      lastModified: currentDate,
+      changeFrequency: "weekly" as const,
+      priority: 0.85,
+    },
+    {
+      url: `${baseUrl}/workshops-training`,
+      lastModified: currentDate,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/internships`,
+      lastModified: currentDate,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/research-development-center`,
+      lastModified: currentDate,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    },
+  ];
+
+  return [
+    ...staticPages,
+    ...engineeringStaticPages,
+    ...projectUrls,
+    ...engineeringProjectUrls,
+    ...articleUrls,
+  ];
 }

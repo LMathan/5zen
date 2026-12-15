@@ -147,7 +147,7 @@ export default function ServicesPage() {
                         Tailored specifically around your operational goals, database needs, and security parameters.
                       </p>
                       <div className="p-4 rounded-lg bg-[#EEF6FF] border border-[#DCE7F5] text-xs font-mono text-[#1677FF]">
-                        // 5Zen Quality Assurance<br />
+                        {"// 5Zen Quality Assurance"}<br />
                         ✓ Clean Architecture<br />
                         ✓ Scalable Infrastructure<br />
                         ✓ Mobile Responsive

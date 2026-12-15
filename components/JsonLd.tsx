@@ -21,8 +21,18 @@ export default function JsonLd() {
       "@type": "PostalAddress",
       addressRegion: "Tamil Nadu",
       addressCountry: "IN",
-      description: "Tamil Nadu, India / Remote Worldwide",
+      description: "Erode & Coimbatore, Tamil Nadu, India",
     },
+    location: companyInfo.branches.map((branch) => ({
+      "@type": "Place",
+      name: branch.name,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: branch.city,
+        addressRegion: branch.region,
+        addressCountry: branch.country,
+      },
+    })),
     geo: {
       "@type": "GeoCoordinates",
       addressCountry: "IN",
@@ -73,37 +83,6 @@ export default function JsonLd() {
     },
   };
 
-  const localBusinessSchema = {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "@id": `${baseUrl}/#localbusiness`,
-    name: companyInfo.name,
-    url: baseUrl,
-    logo: `${baseUrl}/logo.png`,
-    image: `${baseUrl}/Abt.png`,
-    email: companyInfo.contact.email,
-    priceRange: "$$",
-    address: {
-      "@type": "PostalAddress",
-      addressRegion: "Tamil Nadu",
-      addressCountry: "IN",
-    },
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: [
-          "Monday",
-          "Tuesday",
-          "Wednesday",
-          "Thursday",
-          "Friday",
-        ],
-        opens: "09:00",
-        closes: "18:00",
-      },
-    ],
-  };
-
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
@@ -122,10 +101,6 @@ export default function JsonLd() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
       />
       <script
         type="application/ld+json"
