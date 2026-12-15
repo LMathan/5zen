@@ -8,7 +8,7 @@ import { Target, Compass, Award, ArrowRight, CheckCircle2 } from "lucide-react";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "About 5Zen Technologies | Software & Engineering Company in Erode & Coimbatore",
+  title: "About | Software & Engineering in Erode & Coimbatore",
   description:
     "5Zen Technologies operates from two branches in Erode and Coimbatore, Tamil Nadu, India—delivering Technology Solutions for businesses and Engineering & Innovation programs.",
   alternates: {
