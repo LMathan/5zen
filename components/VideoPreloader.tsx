@@ -36,8 +36,13 @@ export default function VideoPreloader() {
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
-    // 1. Only run preloader on the root home page "/"
-    if (pathname !== "/") {
+    // 1. Only run preloader on the root home page "/" and on desktop/tablet (>= 768px)
+    // Skipping the blocking video overlay on mobile prevents delaying the mobile LCP element.
+    const isMobileViewport =
+      typeof window !== "undefined" &&
+      window.matchMedia("(max-width: 767px)").matches;
+
+    if (pathname !== "/" || isMobileViewport) {
       queueMicrotask(() => setShouldRender(false));
       return;
     }
